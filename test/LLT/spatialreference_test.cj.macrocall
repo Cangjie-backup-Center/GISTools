@@ -1,0 +1,68 @@
+package gistools
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+main(): Int64 {
+    let test: SpatialReferenceTest = SpatialReferenceTest()
+
+    test.test()
+
+    return 0
+}
+
+/* ===== Emitted by MacroCall @Test in spatialreference_test.cj:14:1 ===== */
+/* 14.1 */@Attribute[TEST_GENERATED] class SpatialReferenceTest <: TestClass {
+/* 14.2 */    @Attribute[TestCase_0]
+/* 14.3 */    public func test(): Unit {
+/* 14.4 */        println("DB09 : ${GeographicSpatialReference.DB09}")
+/* 14.5 */        println("Unknown : ${GeographicSpatialReference.Unknown}")
+/* 14.6 */        println("WGS 1984 : ${SpatialReference.wgs84()}")
+/* 14.7 */        println("Web Mercator : ${SpatialReference.webMercator()}")
+/* 14.8 */        println("Gauss-Kruger 3-degree Zone 30 : ${SpatialReference.gaussKruger3degreeZoneWithCGCS2000(30)}")
+/* 14.9 */        println("Gauss-Kruger 3-degree Zone 1000 (OutOfRange) : ${SpatialReference.gaussKruger3degreeZoneWithCGCS2000(1000)}")
+/* 14.10 */        println("Unknown : ${SpatialReference.unknown()}")
+/* 14.11 */        println("fromWKID 4326 : ${SpatialReference.fromWKID(4326)}")
+/* 14.12 */        println("isUnknown : ${SpatialReference.unknown().isUnknown()}")
+/* 14.13 */    }
+/* 14.14 */    
+/* 14.15 */    init() {
+/* 14.16 */    }
+/* 14.17 */    private func classConfiguration(): Configuration {
+/* 14.18 */        let configuration = Configuration()
+/* 14.19 */        
+/* 14.20 */        return configuration
+/* 14.21 */    }
+/* 14.22 */    public override func asTestSuite(): TestSuite {
+/* 14.23 */        
+/* 14.24 */        let suiteConfiguration = classConfiguration()
+/* 14.25 */        let suiteBuilder = TestSuite.builder("SpatialReferenceTest").configure(suiteConfiguration)
+/* 14.26 */        let m___ = TimeNow()
+/* 14.27 */        suiteConfiguration.set < Measurement >("measurement", m___)
+/* 14.28 */        
+/* 14.29 */        { => let caseConfig = Configuration()
+/* 14.30 */            
+/* 14.31 */            let testTestFunc = { => test();() }
+/* 14.32 */            suiteBuilder.add(
+/* 14.33 */            UnitTestCase.create(
+/* 14.34 */            "test",
+/* 14.35 */            configuration: caseConfig,
+/* 14.36 */            body: testTestFunc
+/* 14.37 */            )
+/* 14.38 */            )
+/* 14.39 */            
+/* 14.40 */        }()
+/* 14.41 */        
+/* 14.42 */        return suiteBuilder.build()
+/* 14.43 */    }
+/* 14.44 */}
+/* 14.45 */
+/* 14.46 */
+/* 14.47 */extend TestPackage {
+/* 14.48 */    @Attribute[TEST_REGISTER]
+/* 14.49 */    func registerSpatialReferenceTest() {
+/* 14.50 */        registerSuite({ => SpatialReferenceTest().asTestSuite() })
+/* 14.51 */    }
+/* 14.52 */}
+/* 14.53 */
+/* ===== End of the Emit ===== */

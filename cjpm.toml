@@ -1,0 +1,13 @@
+[dependencies]
+
+[package]
+  cjc-version = "0.53.4"
+  compile-option = ""
+  description = "A easy-used and practical GIS tools"
+  link-option = ""
+  name = "gistools"
+  output-type = "dynamic"
+  src-dir = ""
+  target-dir = ""
+  version = "1.0.0"
+  package-configuration = {}

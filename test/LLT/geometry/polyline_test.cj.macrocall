@@ -1,0 +1,58 @@
+package gistools.geometry
+
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+/* ===== Emitted by MacroCall @Test in polyline_test.cj:7:1 ===== */
+/* 7.1 */@Attribute[TEST_GENERATED] class PolylineTest <: TestClass {
+/* 7.2 */    @Attribute[TestCase_3]
+/* 7.3 */    public func test(): Unit {
+/* 7.4 */        let c5 = LatLng(0.0, 0.0)
+/* 7.5 */        let c6 = LatLng(10.0, 0.0)
+/* 7.6 */        let c7 = LatLng(10.0, 30.0)
+/* 7.7 */        let polyline = Polyline(ArrayList < Coordinate >([c5, c6, c7]), SpatialReference.wgs84())
+/* 7.8 */        println("polyline : ${polyline}")
+/* 7.9 */        println("length of polyline : ${polyline.length()}")
+/* 7.10 */    }
+/* 7.11 */    
+/* 7.12 */    init() {
+/* 7.13 */    }
+/* 7.14 */    private func classConfiguration(): Configuration {
+/* 7.15 */        let configuration = Configuration()
+/* 7.16 */        
+/* 7.17 */        return configuration
+/* 7.18 */    }
+/* 7.19 */    public override func asTestSuite(): TestSuite {
+/* 7.20 */        
+/* 7.21 */        let suiteConfiguration = classConfiguration()
+/* 7.22 */        let suiteBuilder = TestSuite.builder("PolylineTest").configure(suiteConfiguration)
+/* 7.23 */        let m___ = TimeNow()
+/* 7.24 */        suiteConfiguration.set < Measurement >("measurement", m___)
+/* 7.25 */        
+/* 7.26 */        { => let caseConfig = Configuration()
+/* 7.27 */            
+/* 7.28 */            let testTestFunc = { => test();() }
+/* 7.29 */            suiteBuilder.add(
+/* 7.30 */            UnitTestCase.create(
+/* 7.31 */            "test",
+/* 7.32 */            configuration: caseConfig,
+/* 7.33 */            body: testTestFunc
+/* 7.34 */            )
+/* 7.35 */            )
+/* 7.36 */            
+/* 7.37 */        }()
+/* 7.38 */        
+/* 7.39 */        return suiteBuilder.build()
+/* 7.40 */    }
+/* 7.41 */}
+/* 7.42 */
+/* 7.43 */
+/* 7.44 */extend TestPackage {
+/* 7.45 */    @Attribute[TEST_REGISTER]
+/* 7.46 */    func registerPolylineTest() {
+/* 7.47 */        registerSuite({ => PolylineTest().asTestSuite() })
+/* 7.48 */    }
+/* 7.49 */}
+/* 7.50 */
+/* ===== End of the Emit ===== */

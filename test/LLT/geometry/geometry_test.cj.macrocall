@@ -1,0 +1,60 @@
+package gistools.geometry
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+
+/* ===== Emitted by MacroCall @Test in geometry_test.cj:7:1 ===== */
+/* 7.1 */@Attribute[TEST_GENERATED] class GeometryTest <: TestClass {
+/* 7.2 */    @Attribute[TestCase_2]
+/* 7.3 */    public func test(): Unit {
+/* 7.4 */        let jsonStr = ###"{"geometry":{"type":"Point","spatialReference" : 4326, "coordinates":[116.121100,38.456400]}} "###
+/* 7.5 */        let pointfromJson = Point.deserialize(Point.fromJson(JsonValue.fromStr(jsonStr)))
+/* 7.6 */        println(pointfromJson)
+/* 7.7 */        let deserialized = Point.deserialize(pointfromJson.serialize())
+/* 7.8 */        println(deserialized.toJson())
+/* 7.9 */        println(deserialized)
+/* 7.10 */        println(deserialized.isNull())
+/* 7.11 */        println(deserialized.hasSpatialReference())
+/* 7.12 */    }
+/* 7.13 */    
+/* 7.14 */    init() {
+/* 7.15 */    }
+/* 7.16 */    private func classConfiguration(): Configuration {
+/* 7.17 */        let configuration = Configuration()
+/* 7.18 */        
+/* 7.19 */        return configuration
+/* 7.20 */    }
+/* 7.21 */    public override func asTestSuite(): TestSuite {
+/* 7.22 */        
+/* 7.23 */        let suiteConfiguration = classConfiguration()
+/* 7.24 */        let suiteBuilder = TestSuite.builder("GeometryTest").configure(suiteConfiguration)
+/* 7.25 */        let m___ = TimeNow()
+/* 7.26 */        suiteConfiguration.set < Measurement >("measurement", m___)
+/* 7.27 */        
+/* 7.28 */        { => let caseConfig = Configuration()
+/* 7.29 */            
+/* 7.30 */            let testTestFunc = { => test();() }
+/* 7.31 */            suiteBuilder.add(
+/* 7.32 */            UnitTestCase.create(
+/* 7.33 */            "test",
+/* 7.34 */            configuration: caseConfig,
+/* 7.35 */            body: testTestFunc
+/* 7.36 */            )
+/* 7.37 */            )
+/* 7.38 */            
+/* 7.39 */        }()
+/* 7.40 */        
+/* 7.41 */        return suiteBuilder.build()
+/* 7.42 */    }
+/* 7.43 */}
+/* 7.44 */
+/* 7.45 */
+/* 7.46 */extend TestPackage {
+/* 7.47 */    @Attribute[TEST_REGISTER]
+/* 7.48 */    func registerGeometryTest() {
+/* 7.49 */        registerSuite({ => GeometryTest().asTestSuite() })
+/* 7.50 */    }
+/* 7.51 */}
+/* 7.52 */
+/* ===== End of the Emit ===== */

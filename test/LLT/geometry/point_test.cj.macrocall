@@ -1,0 +1,83 @@
+package gistools.geometry
+
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+/* ===== Emitted by MacroCall @Test in point_test.cj:7:1 ===== */
+/* 7.1 */@Attribute[TEST_GENERATED] class PointTest <: TestClass {
+/* 7.2 */    @Attribute[TestCase_1]
+/* 7.3 */    public func test(): Unit {
+/* 7.4 */        let wgs84Point = Point(116.1211, 38.4564, SpatialReference.wgs84())
+/* 7.5 */        println("Point GeoJson : ${wgs84Point.toJson()}")
+/* 7.6 */        println(wgs84Point.hasSpatialReference())
+/* 7.7 */        let wgs84Point2 = Point.deserialize(wgs84Point.serialize())
+/* 7.8 */        println("Point GeoJson : ${wgs84Point2.toJson()}")
+/* 7.9 */        match(wgs84Point.toGCJ02()) {
+/* 7.10 */            case Some(v) => println("to GCJ02 : ${v}")
+/* 7.11 */            case None => println("Error to GCJ02!")
+/* 7.12 */        }
+/* 7.13 */        match(wgs84Point.toBD09()) {
+/* 7.14 */            case Some(v) => println("to DB09 : ${v}")
+/* 7.15 */            case None => println("Error to DB09!")
+/* 7.16 */        }
+/* 7.17 */        match(wgs84Point.toWGS1984()) {
+/* 7.18 */            case Some(v) => println("to WGS1984 : ${v}")
+/* 7.19 */            case None => println("Error to WGS1984!")
+/* 7.20 */        }
+/* 7.21 */        let db09Point = Point(116.1211, 38.4564, SpatialReference.bd09())
+/* 7.22 */        println("Point GeoJson : ${wgs84Point.toJson()}")
+/* 7.23 */        match(db09Point.toGCJ02()) {
+/* 7.24 */            case Some(v) => println("to GCJ02 : ${v}")
+/* 7.25 */            case None => println("Error to GCJ02!")
+/* 7.26 */        }
+/* 7.27 */        match(db09Point.toBD09()) {
+/* 7.28 */            case Some(v) => println("to DB09 : ${v}")
+/* 7.29 */            case None => println("Error to DB09!")
+/* 7.30 */        }
+/* 7.31 */        match(db09Point.toWGS1984()) {
+/* 7.32 */            case Some(v) => println("to WGS1984 : ${v}")
+/* 7.33 */            case None => println("Error to WGS1984!")
+/* 7.34 */        }
+/* 7.35 */    }
+/* 7.36 */    
+/* 7.37 */    init() {
+/* 7.38 */    }
+/* 7.39 */    private func classConfiguration(): Configuration {
+/* 7.40 */        let configuration = Configuration()
+/* 7.41 */        
+/* 7.42 */        return configuration
+/* 7.43 */    }
+/* 7.44 */    public override func asTestSuite(): TestSuite {
+/* 7.45 */        
+/* 7.46 */        let suiteConfiguration = classConfiguration()
+/* 7.47 */        let suiteBuilder = TestSuite.builder("PointTest").configure(suiteConfiguration)
+/* 7.48 */        let m___ = TimeNow()
+/* 7.49 */        suiteConfiguration.set < Measurement >("measurement", m___)
+/* 7.50 */        
+/* 7.51 */        { => let caseConfig = Configuration()
+/* 7.52 */            
+/* 7.53 */            let testTestFunc = { => test();() }
+/* 7.54 */            suiteBuilder.add(
+/* 7.55 */            UnitTestCase.create(
+/* 7.56 */            "test",
+/* 7.57 */            configuration: caseConfig,
+/* 7.58 */            body: testTestFunc
+/* 7.59 */            )
+/* 7.60 */            )
+/* 7.61 */            
+/* 7.62 */        }()
+/* 7.63 */        
+/* 7.64 */        return suiteBuilder.build()
+/* 7.65 */    }
+/* 7.66 */}
+/* 7.67 */
+/* 7.68 */
+/* 7.69 */extend TestPackage {
+/* 7.70 */    @Attribute[TEST_REGISTER]
+/* 7.71 */    func registerPointTest() {
+/* 7.72 */        registerSuite({ => PointTest().asTestSuite() })
+/* 7.73 */    }
+/* 7.74 */}
+/* 7.75 */
+/* ===== End of the Emit ===== */

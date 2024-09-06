@@ -1,0 +1,56 @@
+package gistools.base
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+
+/* ===== Emitted by MacroCall @Test in coordinateengine_test.cj:7:1 ===== */
+/* 7.1 */@Attribute[TEST_GENERATED] class CoordinateEngineTest <: TestClass {
+/* 7.2 */    @Attribute[TestCase_2]
+/* 7.3 */    public func test(): Unit {
+/* 7.4 */        let mctor2wgs84 = CoordinateEngine.MercatorToGeographic(Coordinate(12607101.238338, 2648567.8723786))
+/* 7.5 */        println(mctor2wgs84)
+/* 7.6 */        let wgs842mctor = CoordinateEngine.GeographicToMercator(Coordinate(113.25151732418, 23.136776742416))
+/* 7.7 */        println(wgs842mctor)
+/* 7.8 */    }
+/* 7.9 */    
+/* 7.10 */    init() {
+/* 7.11 */    }
+/* 7.12 */    private func classConfiguration(): Configuration {
+/* 7.13 */        let configuration = Configuration()
+/* 7.14 */        
+/* 7.15 */        return configuration
+/* 7.16 */    }
+/* 7.17 */    public override func asTestSuite(): TestSuite {
+/* 7.18 */        
+/* 7.19 */        let suiteConfiguration = classConfiguration()
+/* 7.20 */        let suiteBuilder = TestSuite.builder("CoordinateEngineTest").configure(suiteConfiguration)
+/* 7.21 */        let m___ = TimeNow()
+/* 7.22 */        suiteConfiguration.set < Measurement >("measurement", m___)
+/* 7.23 */        
+/* 7.24 */        { => let caseConfig = Configuration()
+/* 7.25 */            
+/* 7.26 */            let testTestFunc = { => test();() }
+/* 7.27 */            suiteBuilder.add(
+/* 7.28 */            UnitTestCase.create(
+/* 7.29 */            "test",
+/* 7.30 */            configuration: caseConfig,
+/* 7.31 */            body: testTestFunc
+/* 7.32 */            )
+/* 7.33 */            )
+/* 7.34 */            
+/* 7.35 */        }()
+/* 7.36 */        
+/* 7.37 */        return suiteBuilder.build()
+/* 7.38 */    }
+/* 7.39 */}
+/* 7.40 */
+/* 7.41 */
+/* 7.42 */extend TestPackage {
+/* 7.43 */    @Attribute[TEST_REGISTER]
+/* 7.44 */    func registerCoordinateEngineTest() {
+/* 7.45 */        registerSuite({ => CoordinateEngineTest().asTestSuite() })
+/* 7.46 */    }
+/* 7.47 */}
+/* 7.48 */
+/* ===== End of the Emit ===== */

@@ -1,0 +1,53 @@
+package gistools.base
+
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+/* ===== Emitted by MacroCall @Test in math_test.cj:7:1 ===== */
+/* 7.1 */@Attribute[TEST_GENERATED] class MathTest <: TestClass {
+/* 7.2 */    @Attribute[TestCase_0]
+/* 7.3 */    public func test(): Unit {
+/* 7.4 */        println("Math_test")
+/* 7.5 */    }
+/* 7.6 */    
+/* 7.7 */    init() {
+/* 7.8 */    }
+/* 7.9 */    private func classConfiguration(): Configuration {
+/* 7.10 */        let configuration = Configuration()
+/* 7.11 */        
+/* 7.12 */        return configuration
+/* 7.13 */    }
+/* 7.14 */    public override func asTestSuite(): TestSuite {
+/* 7.15 */        
+/* 7.16 */        let suiteConfiguration = classConfiguration()
+/* 7.17 */        let suiteBuilder = TestSuite.builder("MathTest").configure(suiteConfiguration)
+/* 7.18 */        let m___ = TimeNow()
+/* 7.19 */        suiteConfiguration.set < Measurement >("measurement", m___)
+/* 7.20 */        
+/* 7.21 */        { => let caseConfig = Configuration()
+/* 7.22 */            
+/* 7.23 */            let testTestFunc = { => test();() }
+/* 7.24 */            suiteBuilder.add(
+/* 7.25 */            UnitTestCase.create(
+/* 7.26 */            "test",
+/* 7.27 */            configuration: caseConfig,
+/* 7.28 */            body: testTestFunc
+/* 7.29 */            )
+/* 7.30 */            )
+/* 7.31 */            
+/* 7.32 */        }()
+/* 7.33 */        
+/* 7.34 */        return suiteBuilder.build()
+/* 7.35 */    }
+/* 7.36 */}
+/* 7.37 */
+/* 7.38 */
+/* 7.39 */extend TestPackage {
+/* 7.40 */    @Attribute[TEST_REGISTER]
+/* 7.41 */    func registerMathTest() {
+/* 7.42 */        registerSuite({ => MathTest().asTestSuite() })
+/* 7.43 */    }
+/* 7.44 */}
+/* 7.45 */
+/* ===== End of the Emit ===== */

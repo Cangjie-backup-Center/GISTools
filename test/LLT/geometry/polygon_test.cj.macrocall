@@ -1,0 +1,81 @@
+package gistools.geometry
+
+
+import std.unittest.*
+import std.unittest.testmacro.*
+
+/* ===== Emitted by MacroCall @Test in polygon_test.cj:7:1 ===== */
+/* 7.1 */@Attribute[TEST_GENERATED] class PolygonTest <: TestClass {
+/* 7.2 */    @Attribute[TestCase_0]
+/* 7.3 */    public func test(): Unit {
+/* 7.4 */        let coor1 = Coordinate(116.1211, 38.4564)
+/* 7.5 */        let coor2 = Coordinate(116.1211, 38.4664)
+/* 7.6 */        let coor3 = Coordinate(116.1311, 38.4664)
+/* 7.7 */        let coors = ArrayList < Coordinate >([coor1, coor2, coor3])
+/* 7.8 */        let polygon = Polygon(coors, SpatialReference.wgs84())
+/* 7.9 */        println(polygon)
+/* 7.10 */        println(polygon.toJson())
+/* 7.11 */        match(polygon.toGCJ02()) {
+/* 7.12 */            case Some(v) => println("to GCJ02 : ${v}")
+/* 7.13 */            case None => println("Error to GCJ02!")
+/* 7.14 */        }
+/* 7.15 */        let jsonStr2 = ###"{"geometry":{"type":"Polygon","coordinates":[[116.121188,38.456488],[116.121188,38.466488],[116.131188,38.466488],[116.121188,38.456488]],"spatialReference":4326}}"###
+/* 7.16 */        let polygon2 = Polygon.deserialize(Polygon.fromJson(JsonValue.fromStr(jsonStr2)))
+/* 7.17 */        println(polygon2)
+/* 7.18 */        let p1 = Point(10.0, 10.0)
+/* 7.19 */        let p2 = Point(0.0, 0.0)
+/* 7.20 */        println(p1.distance(p2))
+/* 7.21 */        let c1 = LatLng(34.271545240616625, 108.9423179626465)
+/* 7.22 */        let c2 = LatLng(34.271474311989216, 108.95819664001465)
+/* 7.23 */        let c3 = LatLng(34.26594169471089, 108.9582395553589)
+/* 7.24 */        let c4 = LatLng(34.265906228041345, 108.94257545471193)
+/* 7.25 */        let polygonFromLatLng = Polygon(ArrayList < Coordinate >([c1, c2, c3, c4]), SpatialReference.wgs84())
+/* 7.26 */        println("Polygon : ${polygonFromLatLng}")
+/* 7.27 */        println("Polygon Projected : ${polygonFromLatLng.projectToMercator()}")
+/* 7.28 */        println("WKID : ${polygonFromLatLng.projectToMercator().getOrThrow().spatialReference.wkid}")
+/* 7.29 */        println("Polygon Projected with BD09 : ${polygonFromLatLng.toBD09().getOrThrow().projectToMercator()}")
+/* 7.30 */        println("Area : ${GeometryEngine.Area(polygonFromLatLng)}")
+/* 7.31 */        println("SphericalArea : ${GeometryEngine.SphericalArea(polygonFromLatLng)}")
+/* 7.32 */        println("PlanarArea : ${GeometryEngine.PlanarArea(polygonFromLatLng)}")
+/* 7.33 */    }
+/* 7.34 */    
+/* 7.35 */    init() {
+/* 7.36 */    }
+/* 7.37 */    private func classConfiguration(): Configuration {
+/* 7.38 */        let configuration = Configuration()
+/* 7.39 */        
+/* 7.40 */        return configuration
+/* 7.41 */    }
+/* 7.42 */    public override func asTestSuite(): TestSuite {
+/* 7.43 */        
+/* 7.44 */        let suiteConfiguration = classConfiguration()
+/* 7.45 */        let suiteBuilder = TestSuite.builder("PolygonTest").configure(suiteConfiguration)
+/* 7.46 */        let m___ = TimeNow()
+/* 7.47 */        suiteConfiguration.set < Measurement >("measurement", m___)
+/* 7.48 */        
+/* 7.49 */        { => let caseConfig = Configuration()
+/* 7.50 */            
+/* 7.51 */            let testTestFunc = { => test();() }
+/* 7.52 */            suiteBuilder.add(
+/* 7.53 */            UnitTestCase.create(
+/* 7.54 */            "test",
+/* 7.55 */            configuration: caseConfig,
+/* 7.56 */            body: testTestFunc
+/* 7.57 */            )
+/* 7.58 */            )
+/* 7.59 */            
+/* 7.60 */        }()
+/* 7.61 */        
+/* 7.62 */        return suiteBuilder.build()
+/* 7.63 */    }
+/* 7.64 */}
+/* 7.65 */
+/* 7.66 */
+/* 7.67 */extend TestPackage {
+/* 7.68 */    @Attribute[TEST_REGISTER]
+/* 7.69 */    func registerPolygonTest() {
+/* 7.70 */        registerSuite({ => PolygonTest().asTestSuite() })
+/* 7.71 */    }
+/* 7.72 */}
+/* 7.73 */
+/* ===== End of the Emit ===== */
